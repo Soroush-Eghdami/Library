@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Join Book-worm and start borrowing books from the shelf.">
+  <title>Join Book-worm</title>
+  <link rel="icon" href="library.ico" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <img class="main-logo" src="library_logo.svg" alt="Book-worm — home">
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="books.html">Books</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a class="nav-cta" href="register.html" aria-current="page">Join Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="auth">
+    <form class="auth-card" id="register-form" method="post" action="#">
+      <h1>Create your account</h1>
+      <p class="lede">One account, three weeks per book, no late fees.</p>
+
+      <div class="form-field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text"
+               autocomplete="name" required>
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email"
+               autocomplete="email" required>
+      </div>
+
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password"
+               autocomplete="new-password" minlength="8" required
+               aria-describedby="password-hint">
+        <p class="form-hint" id="password-hint">At least 8 characters.</p>
+      </div>
+
+      <div class="form-field">
+        <label for="password-confirm">Confirm password</label>
+        <input id="password-confirm" name="password_confirm" type="password"
+               autocomplete="new-password" minlength="8" required>
+      </div>
+
+      <label class="checkbox">
+        <input type="checkbox" name="terms" required>
+        I agree to the library rules and promise to return books on time.
+      </label>
+
+      <button class="btn btn--block" type="submit">Create account</button>
+
+      <p class="form-status" id="register-status" hidden>
+        The form validates, but there's no backend yet — this is where the account request will go.
+      </p>
+
+      <p class="auth-alt">Already have an account? <a href="login.html">Log in</a></p>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Book-worm. Built for people who read past bedtime.</p>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="books.html">Books</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Join Us</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script>
+    document.getElementById('register-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      document.getElementById('register-status').hidden = false;
+    });
+  </script>
+
+</body>
+</html>
