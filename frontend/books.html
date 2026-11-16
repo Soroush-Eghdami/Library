@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse the Book-worm catalogue. Filter by genre and open any book to see the details.">
+  <title>Books — Book-worm</title>
+  <link rel="icon" href="library.ico" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <img class="main-logo" src="library_logo.svg" alt="Book-worm — home">
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="books.html" aria-current="page">Books</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a class="nav-cta" href="register.html">Join Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <p class="eyebrow">Catalogue</p>
+      <h1>The shelf</h1>
+      <p class="lede">Eight books, hand-picked. Filter by genre, then open a cover to see the details.</p>
+    </section>
+
+    <section class="catalogue" aria-labelledby="shelf-title">
+      <h2 id="shelf-title" class="sr-only">All books</h2>
+
+      <div class="catalogue-head">
+        <div class="filters" role="group" aria-label="Filter books by genre">
+          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="fantasy" aria-pressed="false">Fantasy</button>
+          <button class="chip" type="button" data-filter="classics" aria-pressed="false">Classics</button>
+          <button class="chip" type="button" data-filter="scifi" aria-pressed="false">Sci-Fi</button>
+        </div>
+        <p class="book-count" id="book-count" aria-live="polite">8 books</p>
+      </div>
+
+      <div class="book-grid">
+        <article class="book-card" data-genre="fantasy">
+          <a class="book-card__link" href="book.html?slug=the-hobbit">
+            <img src="https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg"
+                 alt="" width="300" height="450" loading="lazy" decoding="async">
+            <div class="book-card__body">
+              <h3>The Hobbit</h3>
+              <p>J.R.R. Tolkien</p>
+              <span class="book-card__cta">View details</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="book-card" data-genre="fantasy">
+          <a class="book-card__link" href="book.html?slug=the-name-of-the-wind">
+            <img src="https://covers.openlibrary.org/b/isbn/9780756404741-L.jpg"
+                 alt="" width="300" height="450" loading="lazy" decoding="async">
+            <div class="book-card__body">
+              <h3>The Name of the Wind</h3>
+              <p>Patrick Rothfuss</p>
+              <span class="book-card__cta">View details</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="book-card" data-genre="classics">
+          <a class="book-card__link" href="book.html?slug=pride-and-prejudice">
+            <img src="https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg"
+                 alt="" width="300" height="450" loading="lazy" decoding="async">
+            <div class="book-card__body">
+              <h3>Pride and Prejudice</h3>
+              <p>Jane Austen</p>
+              <span class="book-card__cta">View details</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="book-card" data-genre="classics">
+          <a class="book-card__link" href="book.html?slug=the-great-gatsby">
+            <img src="https://covers.openlibrary.org/b/isbn/9780743273565-L.jpg"
+                 alt="" width="300" height="450" loading="lazy" decoding="async">
+            <div class="book-card__body">
+              <h3>The Great Gatsby</h3>
+              <p>F. Scott Fitzgerald</p>
+              <span class="book-card__cta">View details</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="book-card" data-genre="classics">
+          <a class="book-card__link" href="book.html?slug=to-kill-a-mockingbird">
+            <img src="https://covers.openlibrary.org/b/isbn/9780061120084-L.jpg"
+                 alt="" width="300" height="450" loading="lazy" decoding="async">
+            <div class="book-card__body">
+              <h3>To Kill a Mockingbird</h3>
+              <p>Harper Lee</p>
+              <span class="book-card__cta">View details</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="book-card" data-genre="classics">
+          <a class="book-card__link" href="book.html?slug=frankenstein">
+            <img src="https://covers.openlibrary.org/b/isbn/9780486282114-L.jpg"
+                 alt="" width="300" height="450" loading="lazy" decoding="async">
+            <div class="book-card__body">
+              <h3>Frankenstein</h3>
+              <p>Mary Shelley</p>
+              <span class="book-card__cta">View details</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="book-card" data-genre="scifi">
+          <a class="book-card__link" href="book.html?slug=1984">
+            <img src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+                 alt="" width="300" height="450" loading="lazy" decoding="async">
+            <div class="book-card__body">
+              <h3>1984</h3>
+              <p>George Orwell</p>
+              <span class="book-card__cta">View details</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="book-card" data-genre="scifi">
+          <a class="book-card__link" href="book.html?slug=dune">
+            <img src="https://covers.openlibrary.org/b/isbn/9780441172719-L.jpg"
+                 alt="" width="300" height="450" loading="lazy" decoding="async">
+            <div class="book-card__body">
+              <h3>Dune</h3>
+              <p>Frank Herbert</p>
+              <span class="book-card__cta">View details</span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Book-worm. Built for people who read past bedtime.</p>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="books.html">Books</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Join Us</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script>
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.book-card');
+    const countLabel = document.getElementById('book-count');
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((other) => {
+          const active = other === chip;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-pressed', String(active));
+        });
+
+        const filter = chip.dataset.filter;
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const matches = filter === 'all' || card.dataset.genre === filter;
+          card.hidden = !matches;
+          if (matches) visible += 1;
+        });
+
+        countLabel.textContent = `${visible} ${visible === 1 ? 'book' : 'books'}`;
+      });
+    });
+  </script>
+
+</body>
+</html>
