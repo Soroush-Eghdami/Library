@@ -1,3 +1,8 @@
-from django.urls import path
+from rest_framework.routers import SimpleRouter
 
-urlpatterns = []
+from .views import BookViewSet
+
+router = SimpleRouter()
+router.register("", BookViewSet, basename="book")
+
+urlpatterns = router.urls

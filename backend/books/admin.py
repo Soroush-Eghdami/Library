@@ -1,13 +1,21 @@
 from django.contrib import admin
 from django.utils import timezone
 
-from .models import Book, Borrow
+from .models import Book, Borrow, WaitlistEntry
 
 
 @admin.register(Book)
 class BookAdmin(admin.ModelAdmin):
-    list_display = ("title", "author", "genre", "total_copies", "published_year", "rating")
-    list_filter = ("genre",)
+    list_display = (
+        "title",
+        "author",
+        "genre",
+        "total_copies",
+        "featured",
+        "published_year",
+        "rating",
+    )
+    list_filter = ("genre", "featured")
     search_fields = ("title", "author", "isbn")
     prepopulated_fields = {"slug": ("title",)}
 
@@ -30,3 +38,10 @@ class BorrowAdmin(admin.ModelAdmin):
             returned_at=timezone.now()
         )
         self.message_user(request, f"{updated} loan(s) marked as returned.")
+
+
+@admin.register(WaitlistEntry)
+class WaitlistEntryAdmin(admin.ModelAdmin):
+    list_display = ("book", "user", "created_at")
+    search_fields = ("user__email", "book__title")
+    date_hierarchy = "created_at"

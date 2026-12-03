@@ -24,13 +24,21 @@ class Book(models.Model):
         default=Genre.FANTASY,
     )
     description = models.TextField(blank=True)
-    cover_url = models.URLField(max_length=500, blank=True)
+    cover_url = models.CharField(
+        max_length=500,
+        blank=True,
+        help_text="Absolute URL or a path served by the frontend.",
+    )
     published_year = models.PositiveSmallIntegerField(null=True, blank=True)
     pages = models.PositiveIntegerField(null=True, blank=True)
     rating = models.DecimalField(max_digits=3, decimal_places=1, null=True, blank=True)
     total_copies = models.PositiveIntegerField(
         default=1,
         validators=[MinValueValidator(1)],
+    )
+    featured = models.BooleanField(
+        default=False,
+        help_text="Show this book on the home page.",
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -67,6 +75,10 @@ class Book(models.Model):
     @property
     def is_available(self):
         return self.available_copies > 0
+
+    @property
+    def waitlist_count(self):
+        return self.waitlist_entries.count()
 
     def borrow(self, user, days=None):
         """Borrow this book for `user` and return the resulting Borrow."""
@@ -190,3 +202,31 @@ class Borrow(models.Model):
         self.returned_at = timezone.now()
         self.save(update_fields=["returned_at"])
         return self
+
+
+class WaitlistEntry(models.Model):
+    """A reader's place in line for a book with no copies left."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="waitlist_entries",
+    )
+    book = models.ForeignKey(
+        Book,
+        on_delete=models.CASCADE,
+        related_name="waitlist_entries",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "book"],
+                name="unique_waitlist_entry_per_user_book",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.book.title} -> {self.user.email}"
